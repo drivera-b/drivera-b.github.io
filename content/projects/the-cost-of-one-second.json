@@ -1,0 +1,44 @@
+{
+  "title": "The Cost of One Second",
+  "year": 2026,
+  "featuredOrder": 1,
+  "topics": ["Quant", "Research"],
+  "summary": "A BTC order-book study with Youngjae Sim: a better price forecast and a separate test of whether waiting one second gets a cheaper quote.",
+  "question": "After Bitcoin jumps, do you buy now or wait one second?",
+  "deck": "After Bitcoin jumps, do you buy now or wait one second? Youngjae Sim and I tested that question on Binance spot quotes for our Berkeley quant finance DeCal.",
+  "figure": {
+    "file": "btc-quote-timing.png",
+    "width": 2270,
+    "height": 840,
+    "alt": "Quote-cost savings against buying immediately and always waiting. Adding 50 milliseconds reduced the holdout savings versus both benchmarks. On validation, savings versus always waiting fell from plus 0.126 to minus 0.035 basis points.",
+    "caption": "Same events and same decisions, with both purchase cutoffs moved 50 ms later. Positive values mean the timing rule got a cheaper displayed quote than the benchmark."
+  },
+  "sections": [
+    {
+      "title": "The next price move",
+      "text": "I adapted Gould and Bonart’s queue-imbalance model to BTC. The model uses the relative size at the best bid and ask to predict the direction of the next midpoint move. Across 65,258 labeled moves on three held-out dates, it scored 0.114 on Brier error against 0.250 for a 50/50 forecast. That is about 54% less probability error on this sample."
+    },
+    {
+      "title": "What could we buy at?",
+      "text": "Jimmy built the replay around when each quote was received. We took the last quote available at each purchase cutoff and required enough displayed size for 0.01 BTC at both times. I fit a separate rule using spread and imbalance at the jump, then locked it before comparing it with always buying now and always waiting a second."
+    },
+    {
+      "title": "What changed in 50 milliseconds",
+      "text": "On 37 held-out jumps, the rule saved about a cent per hypothetical purchase versus buying immediately and about a cent and a half versus always waiting. When we shifted both buy times 50 ms later, the rule still beat both baselines overall, but its savings versus buying immediately came from just one test day. On validation, the delayed rule lost to always waiting. The study measured quotes, not fills or trading profits."
+    }
+  ],
+  "links": [
+    {
+      "label": "Read the paper",
+      "url": "https://github.com/drivera-b/the-cost-of-one-second/blob/main/paper/the-cost-of-one-second.pdf"
+    },
+    {
+      "label": "Code and offline demo",
+      "url": "https://github.com/drivera-b/the-cost-of-one-second"
+    },
+    {
+      "label": "Worked example",
+      "url": "https://github.com/drivera-b/the-cost-of-one-second/blob/main/docs/case-study.md"
+    }
+  ]
+}
